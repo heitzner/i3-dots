@@ -1,0 +1,66 @@
+Configuration Sets
+==================
+
+This covers psd (profile-sync-daemon) and systemd-zram-generator.
+
+profile-sync-daemon
+===================
+
+PSD does not support Brave Origin by default, but you can make that happen.
+
+Add the following to `/usr/share/psd/browsers/brave-origin` (without the plus sign)
+
++++ DIRArr[0]="$XDG_CONFIG_HOME/BraveSoftware/Brave-Origin"
++++ PSNAME="brave-origin"
+
+(if directory or name differs, change it.)
+
+For `DIRArr`:
+ + ls -d ~/.config/BraveSoftware/*
+
+For `PSNAME`:
+ + pgrep -a brave
+
+Then enable and start psd as `--user`
+(again, without the plus sign)
+
++++ systemctl enable --user psd.service
++++ systemctl start --user psd.service
+
+Optionally check the status
+
++++ systemctl status --user psd.service
+
+Make PSD read the config file (ensure the browser is closed)
+
++++ psd parse
+
+systemd-zram-generator
+======================
+
+Configuration file is placed at /etc/systemd/zram-generator.conf, by default it's blank file.
+
+Best options are either half the ram size 
++ zram-size = ram / 2
+
+or equal to ram size
++ zram-size = ram
+
+Reload systemd daemon and start the process
++++ sudo systemctl daemon-reload
++++ sudo systemctl start /dev/zram0
+
+Check if it's working
++++ zramctl (append sudo if it says 'command not found')
++++ swapon --show (append sudo if it says 'command not found')
+
+If it shows '0B', turn off the swap and restart /dev/zram0
++++ sudo swapoff /dev/zram0
++++ sudo systemctl stop dev-zram0.swap systemd-zram-setup@zram0.service
++++ echo 1 | sudo tee /sys/block/zram0/reset
++++ sudo systemctl daemon-reload
++++ sudo systemctl start dev-zram0.swap
+
+Re-running zramctl or swapon command should now fix the problem.
+
+(I wrote this in plain README textfile because I'm lazy to do markdown syntax.)

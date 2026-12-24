@@ -103,3 +103,5 @@ extrepo
 
 codium
 spotify-client
+
+(Might write a simple script that just installs all of these, moves the configs. I am not an expert in scripting.)
