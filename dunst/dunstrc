@@ -1,0 +1,52 @@
+[global]
+    follow = mouse
+    width = (0, 350)
+    height = (0, 300)
+    origin = top-right
+    offset = (15, 40)
+    scale = 0
+    notification_limit = 5
+    progress_bar = true
+    progress_bar_height = 6
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 150
+    progress_bar_max_width = 300
+
+    font = Poppins 12
+    line_height = 0
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    ellipsize = middle
+    ignore_newline = false
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+    icon_position = off
+
+    sticky_history = yes
+    history_length = 20
+
+    corner_radius = 0
+    frame_width = 2
+    separator_height = 2
+    separator_color = frame
+
+[urgency_low]
+    background = "#222222"
+    background = "#222222"
+    foreground = "#ffffff"
+    timeout = 3
+
+[urgency_normal]
+    background = "#222222"
+    foreground = "#ffffff"
+    frame_color = "#4C7899"
+    timeout = 3
+
+[urgency_critical]
+    background = "#900000"
+    foreground = "#ffffff"
+    frame_color = "#ff0000"
+    timeout = 0

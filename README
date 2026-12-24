@@ -1,0 +1,6 @@
+i3wm dotfiles for Debian
+========================
+
+Not heavily riced, but not very minimal.
+
+It just works (with some headache setting up keyring, which is weird because I never had this problem before.), programs below are listed so that you get the initial look,style and the setup that I did.
