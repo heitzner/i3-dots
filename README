@@ -4,3 +4,102 @@ i3wm dotfiles for Debian
 Not heavily riced, but not very minimal.
 
 It just works (with some headache setting up keyring, which is weird because I never had this problem before.), programs below are listed so that you get the initial look,style and the setup that I did.
+
+System Apps
+===========
+
+eatmydata - always proceed with caution when using it (e.g sudo eatmydata apt install <package>) 
+ + if sudden power outages happen while upgrading/installing packages, it can render the system unusable.
+
+xorg
+nvidia-driver
+tlp
+intel-microcode
+
+i965-va-driver-shaders
+ + Intel Gen 4 Hardware
+
+mesa-vulkan-drivers
+vainfo
+throttled (not in Debian repos)
+preload-ng (not in Debian repos)
+profile-sync-daemon
+libnotify-bin
+ffmpeg
+fonts-noto
+fonts-noto-cjk
+fonts-noto-extra
+udiskie
+systemd-zram-generator
+git
+curl
+wget
+
+network-manager
+ + empty the contents of /etc/network/interfaces, then edit /etc/NetworkManager/NetworkManager.conf
+  + changed managed to true
+ 
+lxpolkit
+htop
+gh
+xclip
+
+Audio
+=====
+
+pipewire
+wireplumber
+pipewire-pulse
+pavucontrol
+pasystray
+pipewire-alsa
+
+ + Generally no need to enable the service, it should work out of the box.
+(rtkit should be pulled by apt itself, this is necessary for PipeWire)
+
+Backlight
+=========
+
+brightnessctl
+
+i3wm
+====
+
+i3
+alacritty
+picom
+
+File Manager
+============
+
+thunar
+ffmpegthumbnailer
+
++ Additional Packages
+
+Programs
+========
+
+fastfetch
+vim
+keyd
+vlc
+obs-studio
+screenkey
+flameshot
+lxappearance
+papirus-icon-theme
+network-manager-applet
+j4-dmenu-desktop
+gpick
+feh
+xfce4-clipman-plugin
+emacs
+tree
+discord (not in Debian repo)
+
+extrepo
+=======
+
+codium
+spotify-client
