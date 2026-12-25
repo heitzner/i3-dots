@@ -2,8 +2,8 @@
 
 options="this option doesn't work yet\nSuspend\nLogout\nReboot\nShutdown"
 
-selected=$(printf '%b' "$options" | dmenu -i -p "Power:" \
-    -fn "Poppins:size=11" \
+selected=$(printf '%b' "$options" | dmenu -l 5 -i -p "Power:" \
+    -fn "Poppins:size=12" \
     -nb "#222222" \
     -nf "#FFFFFF" \
     -sb "#285577" \

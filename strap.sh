@@ -9,11 +9,15 @@ GREEN='\e[32m'
 RED='\e[31m'
 RESET='\e[0m'
 
-printf "%b+++ This script makes use of eatmydata, which makes APT's package unpacking quicker%b\n" "$RED" "$RESET"
-printf "%b+++ in exchange of accepting the risk that the system can break if sudden power outages happen%b\n" "$RED" "$RESET"
-printf "%b+++ or if the machine suddenly shuts down.%b\n" "$RED" "$RESET"
-printf "%b+++ I personally made this for my own convenience.%b\n" "$RED" "$RESET"
-sleep 4
+echo -e "${GREEN}+++ This script makes use of eatmydata, which makes APT's package unpacking quicker${RESET}"
+echo -e "${GREEN}+++ in exchange of accepting the risk that the system can break if sudden power outages happen${RESET}"
+echo -e "${GREEN}+++ or if the machine suddenly shuts down.${RESET}"
+sleep 6
+echo -e "${GREEN}+++ Unless you \"really\" need this, you don't have to run this script.${RESET}"
+sleep 2
+echo -e "${GREEN}+++ I personally made this for my own convenience.${RESET}"
+
+sleep 2
 
 # Packages list
 systemApps=("xorg" "xinit" "tlp" "intel-microcode" "profile-sync-daemon" "libnotify-bin" "ffmpeg" "fonts-noto" "fonts-noto-cjk" "fonts-noto-extra" "udiskie" "systemd-zram-generator" "git" "curl" "wget" "network-manager" "lxpolkit" "htop" "gh" "xclip")

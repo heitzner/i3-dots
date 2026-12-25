@@ -1,0 +1,13 @@
+exec --no-startup-id dex --autostart --environment i3
+exec --no-startup-id picom -b
+exec --no-startup-id nm-applet
+exec --no-startup-id lxpolkit
+exec --no-startup-id dunst
+exec --no-startup-id flameshot
+exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
+exec --no-startup-id /usr/bin/gnome-keyring-daemon --replace --daemonize --components=pkcs11,secrets,ssh
+#exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets,pkcs11,ssh
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec --no-startup-id feh --bg-fill $HOME/Pictures/space-deb.png
+exec --no-startup-id nm-applet
+exec --no-startup-id xfce4-clipman

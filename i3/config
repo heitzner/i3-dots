@@ -1,51 +1,13 @@
+# Personal configurations that weren't originally on i3's config are added here
+include $HOME/.config/i3/extras/windowRules
+include $HOME/.config/i3/extras/autostart
+include $HOME/.config/i3/extras/keybinds
+
 # Set windows key as the modifier key
 set $mod Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
 font pango:Poppins Bold 10
-
-# Autostarts
-exec --no-startup-id dex --autostart --environment i3
-exec --no-startup-id picom -b
-exec --no-startup-id nm-applet
-exec --no-startup-id lxpolkit
-exec --no-startup-id dunst
-exec --no-startup-id flameshot
-exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
-exec --no-startup-id /usr/bin/gnome-keyring-daemon --replace --daemonize --components=pkcs11,secrets,ssh
-#exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets,pkcs11,ssh
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
-exec --no-startup-id feh --bg-fill $HOME/Pictures/space-deb.png
-exec --no-startup-id nm-applet
-exec --no-startup-id xfce4-clipman
-
-# Keybinders
-
-# Color Picker
-bindsym $mod+c exec --no-startup-id sh -c 'color=$(gpick -s -o -c color_web_hex --no-newline) && [ -n "$color" ] && printf "%s" "$color" | xclip -selection clipboard && notify-send "Color Picked" "Copied $color to clipboard"'
-
-# Clipboard Manager
-bindsym $mod+v exec --no-startup-id xfce4-popup-clipman
-
-# Magnifier
-bindsym $mod+z exec --no-startup-id boomer
-
-# Windows-esque snipping tool
-bindsym $mod+Shift+s exec --no-startup-id flameshot gui
-bindsym Print exec --no-startup-id flameshot full -c
-
-# Application Launcher
-bindsym control+space exec --no-startup-id j4-dmenu-desktop --dmenu="dmenu -i -p 'Launch Program:' -fn 'Poppins:size=13' -nb '#222222' -nf '#ffffff' -sb '#285577' -sf '#ffffff'" --term="alacritty"
-
-# Volume Adjustment
-bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+
-bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-bindsym XF86AudioMute        exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-bindsym XF86AudioMicMute     exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
-
-# Brightness Adjustment
-bindsym XF86MonBrightnessUp   exec --no-startup-id brightnessctl set +5%
-bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -151,8 +113,6 @@ bindsym $mod+Shift+0 move container to workspace number $ws10
 bindsym $mod+Shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $mod+Shift+r restart
-# exit i3 (logs you out of your X session)
-#bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 # powermenu
 bindsym $mod+Shift+e exec --no-startup-id ~/.config/i3/powermenu.sh
 
@@ -182,36 +142,6 @@ mode "resize" {
 }
 
 bindsym $mod+r mode "resize"
-
-# Window Rules
-
-for_window [class="Gpick"] floating enable
-for_window [class="Gcolor3"] floating enable
-for_window [window_role="pop-up"] floating enable
-for_window [window_role="bubble"] floating enable
-for_window [window_role="task_dialog"] floating enable
-for_window [window_role="Preferences"] floating enable
-for_window [window_type="dialog"] floating enable
-for_window [window_type="menu"] floating enable
-
-for_window [title="(?:Open|Save)? File"] floating enable
-for_window [title="File Operation Progress"] floating enable
-for_window [title="Confirm to replace files"] floating enable
-for_window [class="xdg-desktop-portal-.*"] floating enable
-
-for_window [class="(?i)pavucontrol"] floating enable
-for_window [class="(?i)arandr"] floating enable
-for_window [class="(?i)lxappearance"] floating enable
-for_window [class="(?i)gnome-calculator|calculator|galculator|kcalc"] floating enable
-for_window [class="(?i)file-roller|ark"] floating enable
-for_window [class="(?i)zenity"] floating enable
-for_window [class="Nm-connection-editor"] floating enable
-for_window [class="(?i)gparted"] floating enable
-
-for_window [title="(?i)Picture-in-Picture"] floating enable, sticky enable
-for_window [class="(?i)feh|imv|sxiv"] floating enable
-for_window [floating] move position center
-for_window [class="^.*"] border pixel 3
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)

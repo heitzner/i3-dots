@@ -1,0 +1,25 @@
+# Color Picker
+bindsym $mod+c exec --no-startup-id sh -c 'color=$(gpick -s -o -c color_web_hex --no-newline) && [ -n "$color" ] && printf "%s" "$color" | xclip -selection clipboard && notify-send "Color Picked" "Copied $color to clipboard"'
+
+# Clipboard Manager
+bindsym $mod+v exec --no-startup-id xfce4-popup-clipman
+
+# Magnifier
+bindsym $mod+z exec --no-startup-id boomer
+
+# Windows-esque snipping tool
+bindsym $mod+Shift+s exec --no-startup-id flameshot gui
+bindsym Print exec --no-startup-id flameshot full -c
+
+# Application Launcher
+bindsym control+space exec --no-startup-id j4-dmenu-desktop --dmenu="dmenu -l 10 -i -p 'Launch Program:' -fn 'Poppins:size=13' -nb '#222222' -nf '#ffffff' -sb '#285577' -sf '#ffffff'" --term="alacritty"
+
+# Volume Adjustment
+bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute        exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioMicMute     exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+# Brightness Adjustment
+bindsym XF86MonBrightnessUp   exec --no-startup-id brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
